@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Club Auto — Garage participatif | Réservez votre créneau</title>
+    <meta name="description" content="Le Club Auto, garage participatif premium. Réservez vos créneaux, consultez nos abonnements et retrouvez nos actualités.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="top-bar-content container">
+            <span class="top-bar-text">Votre garage, vos outils, votre liberté</span>
+            <div class="top-bar-actions">
+                <a href="tel:+33696829347" class="top-bar-link">Nous appeler</a>
+                <a href="login.html" class="login-btn" aria-label="Espace membre">Espace membre</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container header-inner">
+            <a href="#accueil" class="logo-link" aria-label="Le Club Auto - Accueil">
+                <img src="LCA LOGO 1 NOIR copie.png" alt="Le Club Auto" class="logo-img">
+            </a>
+            <nav class="main-nav" aria-label="Navigation principale">
+                <a href="#accueil" class="nav-link">Accueil</a>
+                <a href="#creneaux" class="nav-link">Réserver un créneau</a>
+                <a href="#abonnements" class="nav-link">Abonnements</a>
+                <a href="#blog" class="nav-link">Blog</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+            <button class="nav-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="accueil" class="hero">
+        <div class="hero-bg">
+            <div class="hero-gradient"></div>
+            <div class="hero-pattern" aria-hidden="true"></div>
+        </div>
+        <div class="container hero-content">
+            <p class="hero-label">Garage participatif</p>
+            <h1 class="hero-title">Prenez le volant de votre entretien auto</h1>
+            <p class="hero-desc">
+                Outils professionnels, poste de travail dédié et accompagnement expert. Réservez votre créneau et travaillez sur votre véhicule dans un cadre premium.
+            </p>
+            <div class="hero-cta">
+                <a href="#creneaux" class="btn btn-primary">Réserver un créneau</a>
+                <a href="#abonnements" class="btn btn-outline">Voir les abonnements</a>
+            </div>
+        </div>
+        <div class="hero-scroll" aria-hidden="true">
+            <span>Découvrir</span>
+            <div class="scroll-icon"></div>
+        </div>
+    </section>
+
+    <!-- Bannière déroulante -->
+    <section class="banner-slider" aria-label="Galerie du garage">
+        <div class="banner-track">
+            <div class="banner-slide" data-index="0">
+                <img src="assets/banner/banner1.png" alt="Accueil Le Club Auto — réception et vue sur la plage">
+            </div>
+            <div class="banner-slide" data-index="1">
+                <img src="assets/banner/banner2.png" alt="Atelier Le Club Auto — mécaniciens au travail">
+            </div>
+            <div class="banner-slide" data-index="2">
+                <img src="assets/banner/banner3.png" alt="Poste de travail et pont au Le Club Auto">
+            </div>
+            <div class="banner-slide" data-index="3">
+                <img src="assets/banner/banner4.png" alt="Façade du garage Le Club Auto">
+            </div>
+        </div>
+        <div class="banner-overlay"></div>
+        <button type="button" class="banner-btn banner-prev" aria-label="Image précédente">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button type="button" class="banner-btn banner-next" aria-label="Image suivante">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+        <div class="banner-dots" role="tablist" aria-label="Choisir une image">
+            <button type="button" class="banner-dot active" role="tab" aria-selected="true" aria-label="Image 1" data-index="0"></button>
+            <button type="button" class="banner-dot" role="tab" aria-selected="false" aria-label="Image 2" data-index="1"></button>
+            <button type="button" class="banner-dot" role="tab" aria-selected="false" aria-label="Image 3" data-index="2"></button>
+            <button type="button" class="banner-dot" role="tab" aria-selected="false" aria-label="Image 4" data-index="3"></button>
+        </div>
+    </section>
+
+    <!-- Réservation de créneaux -->
+    <section id="creneaux" class="section section-creneaux">
+        <div class="container">
+            <p class="section-label">Réservation</p>
+            <h2 class="section-title">Réservez votre créneau</h2>
+            <p class="section-desc">
+                Choisissez le jour et l’horaire qui vous conviennent. Nos postes de travail sont disponibles en demi-journée ou à la journée.
+            </p>
+            <div class="creneaux-card">
+                <div class="creneaux-form">
+                    <form class="booking-form" id="booking-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="booking-date">Date</label>
+                                <input type="date" id="booking-date" name="date" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="booking-slot">Créneau</label>
+                                <select id="booking-slot" name="slot" required>
+                                    <option value="">Sélectionnez un créneau</option>
+                                    <option value="am">Matin (9h - 13h)</option>
+                                    <option value="pm">Après-midi (14h - 18h)</option>
+                                    <option value="day">Journée (9h - 18h)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="booking-vehicle">Type de prestation</label>
+                            <select id="booking-vehicle" name="vehicle">
+                                <option value="entretien">Entretien courant</option>
+                                <option value="reparation">Réparation / Dépannage</option>
+                                <option value="diagnostic">Diagnostic</option>
+                                <option value="autre">Autre</option>
+                            </select>
+                        </div>
+                        <div class="creneaux-form-msg" aria-live="polite"></div>
+                        <button type="submit" class="btn btn-primary btn-block">Vérifier les disponibilités</button>
+                    </form>
+                </div>
+                <div class="creneaux-info">
+                    <h3>À votre disposition</h3>
+                    <ul class="creneaux-list">
+                        <li>Poste de travail équipé (pont, outillage)</li>
+                        <li>Conseils d’un pro si besoin</li>
+                        <li>Consommables en vente sur place</li>
+                        <li>Accès réservé aux abonnés</li>
+                    </ul>
+                    <p class="creneaux-note">Pas encore membre ? <a href="#abonnements">Découvrez nos abonnements</a>.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Abonnements -->
+    <section id="abonnements" class="section section-abonnements">
+        <div class="container">
+            <p class="section-label">Offres</p>
+            <h2 class="section-title">Nos abonnements</h2>
+            <p class="section-desc">
+                Un forfait adapté à votre usage : occasionnel, régulier ou passionné.
+            </p>
+            <div class="pricing-grid">
+                <article class="pricing-card">
+                    <h3 class="pricing-name">Découverte</h3>
+                    <p class="pricing-desc">Pour tester le concept</p>
+                    <div class="pricing-price">
+                        <span class="price-amount">29</span>
+                        <span class="price-currency">€</span>
+                        <span class="price-period">/ mois</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>2 créneaux demi-journée / mois</li>
+                        <li>Accès outillage de base</li>
+                        <li>Espace membre en ligne</li>
+                    </ul>
+                    <a href="login.html" class="btn btn-outline btn-block">Choisir</a>
+                </article>
+                <article class="pricing-card pricing-card-featured">
+                    <span class="pricing-badge">Populaire</span>
+                    <h3 class="pricing-name">Club</h3>
+                    <p class="pricing-desc">Le plus demandé</p>
+                    <div class="pricing-price">
+                        <span class="price-amount">59</span>
+                        <span class="price-currency">€</span>
+                        <span class="price-period">/ mois</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>6 créneaux demi-journée / mois</li>
+                        <li>Outillage complet + pont</li>
+                        <li>Conseil pro inclus</li>
+                        <li>Réduction consommables</li>
+                    </ul>
+                    <a href="login.html" class="btn btn-primary btn-block">Choisir</a>
+                </article>
+                <article class="pricing-card">
+                    <h3 class="pricing-name">Passion</h3>
+                    <p class="pricing-desc">Pour les plus assidus</p>
+                    <div class="pricing-price">
+                        <span class="price-amount">99</span>
+                        <span class="price-currency">€</span>
+                        <span class="price-period">/ mois</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>Créneaux illimités</li>
+                        <li>Tout l’équipement Club</li>
+                        <li>Accès prioritaire</li>
+                        <li>Ateliers & événements réservés</li>
+                    </ul>
+                    <a href="login.html" class="btn btn-outline btn-block">Choisir</a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog -->
+    <section id="blog" class="section section-blog">
+        <div class="container">
+            <p class="section-label">Actualités</p>
+            <h2 class="section-title">Blog</h2>
+            <p class="section-desc">
+                Conseils d’entretien, tutoriels et actualités du Club.
+            </p>
+            <div class="blog-grid">
+                <article class="blog-card">
+                    <div class="blog-card-image">
+                        <img src="PHOTO LCA/Gemini_Generated_Image_4yq3ba4yq3ba4yq3.png" alt="Atelier automobile">
+                        <span class="blog-card-cat">Conseils</span>
+                    </div>
+                    <div class="blog-card-body">
+                        <time datetime="2025-02-01">1 février 2025</time>
+                        <h3><a href="blog/preparer-voiture-hiver.html">Comment préparer sa voiture pour l’hiver</a></h3>
+                        <p>Quelques vérifications simples pour rouler serein quand les températures chutent.</p>
+                        <a href="blog/preparer-voiture-hiver.html" class="blog-card-link">Lire la suite</a>
+                    </div>
+                </article>
+                <article class="blog-card">
+                    <div class="blog-card-image">
+                        <img src="PHOTO LCA/Gemini_Generated_Image_axr77naxr77naxr7 (1).png" alt="Réparation auto">
+                        <span class="blog-card-cat">Tutoriel</span>
+                    </div>
+                    <div class="blog-card-body">
+                        <time datetime="2025-01-25">25 janvier 2025</time>
+                        <h3><a href="blog/plaquettes-frein.html">Changer ses plaquettes de frein en toute sécurité</a></h3>
+                        <p>Étape par étape avec les bons outils et les précautions à prendre.</p>
+                        <a href="blog/plaquettes-frein.html" class="blog-card-link">Lire la suite</a>
+                    </div>
+                </article>
+                <article class="blog-card">
+                    <div class="blog-card-image">
+                        <img src="PHOTO LCA/Gemini_Generated_Image_k45x4ek45x4ek45x.png" alt="Garage">
+                        <span class="blog-card-cat">Club</span>
+                    </div>
+                    <div class="blog-card-body">
+                        <time datetime="2025-01-15">15 janvier 2025</time>
+                        <h3><a href="blog/nouveaux-equipements.html">Nouveaux équipements au Club Auto</a></h3>
+                        <p>Découvrez les derniers ajouts à notre atelier partagé.</p>
+                        <a href="blog/nouveaux-equipements.html" class="blog-card-link">Lire la suite</a>
+                    </div>
+                </article>
+                <article class="blog-card blog-card--more">
+                    <div class="blog-card-image">
+                        <img src="assets/blog/blog-implantation.png" alt="Équipe et vue tropicale — Le Club Auto">
+                        <span class="blog-card-cat">Club</span>
+                    </div>
+                    <div class="blog-card-body">
+                        <time datetime="2025-02-15">15 février 2025</time>
+                        <h3><a href="blog/implantation-martinique.html">Pourquoi nous avons choisi la Martinique</a></h3>
+                        <p>Le choix de l'implantation du premier garage participatif premium en Martinique.</p>
+                        <a href="blog/implantation-martinique.html" class="blog-card-link">Lire la suite</a>
+                    </div>
+                </article>
+                <article class="blog-card blog-card--more">
+                    <div class="blog-card-image">
+                        <img src="assets/blog/blog-mecanicienne.png" alt="Mécanicienne au travail — Le Club Auto">
+                        <span class="blog-card-cat">Portrait</span>
+                    </div>
+                    <div class="blog-card-body">
+                        <time datetime="2025-02-12">12 février 2025</time>
+                        <h3><a href="blog/place-femmes-atelier.html">La place des femmes dans l'atelier</a></h3>
+                        <p>Mixité, accueil et compétence au Club Auto.</p>
+                        <a href="blog/place-femmes-atelier.html" class="blog-card-link">Lire la suite</a>
+                    </div>
+                </article>
+                <article class="blog-card blog-card--more">
+                    <div class="blog-card-image">
+                        <img src="assets/blog/blog-transmission.png" alt="Transmission du savoir-faire — Le Club Auto">
+                        <span class="blog-card-cat">Club</span>
+                    </div>
+                    <div class="blog-card-body">
+                        <time datetime="2025-02-10">10 février 2025</time>
+                        <h3><a href="blog/transmission-savoir-faire.html">Transmettre le savoir-faire : l'apprentissage au Club Auto</a></h3>
+                        <p>Comment nous favorisons la transmission et l'apprentissage en mécanique.</p>
+                        <a href="blog/transmission-savoir-faire.html" class="blog-card-link">Lire la suite</a>
+                    </div>
+                </article>
+                <article class="blog-card blog-card--more">
+                    <div class="blog-card-image">
+                        <img src="assets/blog/blog-outillage.png" alt="Outillage automobile — Le Club Auto">
+                        <span class="blog-card-cat">Conseils</span>
+                    </div>
+                    <div class="blog-card-body">
+                        <time datetime="2025-02-08">8 février 2025</time>
+                        <h3><a href="blog/outillage-indispensable.html">Bien s'équiper : l'outillage indispensable</a></h3>
+                        <p>Quels outils pour entretenir sa voiture ? Clés, douilles, bonnes pratiques.</p>
+                        <a href="blog/outillage-indispensable.html" class="blog-card-link">Lire la suite</a>
+                    </div>
+                </article>
+                <article class="blog-card blog-card--more">
+                    <div class="blog-card-image">
+                        <img src="assets/blog/blog-famille.png" alt="Esprit famille et communauté — Le Club Auto">
+                        <span class="blog-card-cat">Club</span>
+                    </div>
+                    <div class="blog-card-body">
+                        <time datetime="2025-02-05">5 février 2025</time>
+                        <h3><a href="blog/esprit-famille-communaute.html">Un garage pas comme les autres : esprit famille et communauté</a></h3>
+                        <p>Partage, convivialité et vie de communauté au Club Auto.</p>
+                        <a href="blog/esprit-famille-communaute.html" class="blog-card-link">Lire la suite</a>
+                    </div>
+                </article>
+            </div>
+            <div class="blog-cta">
+                <button type="button" class="btn btn-outline" id="blog-toggle-more" aria-expanded="false">
+                    Voir plus d'articles
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section section-contact">
+        <div class="container">
+            <p class="section-label">Nous contacter</p>
+            <h2 class="section-title">Restons en contact</h2>
+            <div class="contact-grid">
+                <div class="contact-info-block">
+                    <h3>Adresse</h3>
+                    <p>Le Club Auto<br>ZAC de Rivière Roche<br>97200 Fort-de-France</p>
+                </div>
+                <div class="contact-info-block">
+                    <h3>Horaires</h3>
+                    <p>Lun – Ven : 9h – 18h<br>Sam : 9h – 13h</p>
+                </div>
+                <div class="contact-info-block">
+                    <h3>Contact</h3>
+                    <p><a href="mailto:leclubauto972@gmail.com">leclubauto972@gmail.com</a><br><a href="tel:+33696829347">06 96 82 93 47</a></p>
+                </div>
+            </div>
+            <form class="contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+                <input type="hidden" name="access_key" value="031ea355-1af9-47cc-89fb-44f538553bc5">
+                <input type="hidden" name="subject" value="Nouveau message - Le Club Auto">
+                <input type="hidden" name="from_name" value="Le Club Auto">
+                <input type="checkbox" name="botcheck" id="contact-botcheck" class="contact-botcheck" aria-hidden="true" tabindex="-1" autocomplete="off">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="contact-name">Nom – Prénom</label>
+                        <input type="text" id="contact-name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-email">Email</label>
+                        <input type="email" id="contact-email" name="email" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="contact-message">Message</label>
+                    <textarea id="contact-message" name="message" rows="4" required></textarea>
+                </div>
+                <div class="contact-form-msg" id="contact-form-msg" aria-live="polite"></div>
+                <button type="submit" class="btn btn-primary">Envoyer</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <img src="LCA LOGO 1 NOIR copie.png" alt="" class="footer-logo-img" width="80" height="40">
+                <span class="footer-brand-name">Le Club Auto</span>
+            </div>
+            <nav class="footer-nav" aria-label="Pied de page">
+                <a href="#accueil">Accueil</a>
+                <a href="#creneaux">Réserver</a>
+                <a href="#abonnements">Abonnements</a>
+                <a href="#blog">Blog</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <div class="footer-legal">
+                <p>&copy; 2025 Le Club Auto. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

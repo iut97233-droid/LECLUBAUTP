@@ -1,0 +1,12 @@
+# Configuration Netlify — Le Club Auto
+# Site statique : pas de commande de build
+
+[build]
+  publish = "."
+  # Aucune commande build nécessaire (HTML/CSS/JS statiques)
+
+# Redirections optionnelles (page 404 personnalisée si vous en ajoutez une)
+# [[redirects]]
+#   from = "/*"
+#   to = "/index.html"
+#   status = 200

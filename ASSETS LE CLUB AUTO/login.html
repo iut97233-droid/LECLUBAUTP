@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espace membre — Connexion | Le Club Auto</title>
+    <meta name="description" content="Connectez-vous à votre espace membre Le Club Auto pour réserver vos créneaux et gérer votre abonnement.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="login-page">
+    <div class="top-bar">
+        <div class="top-bar-content container">
+            <span class="top-bar-text">Votre garage, vos outils, votre liberté</span>
+            <div class="top-bar-actions">
+                <a href="tel:+33696829347" class="top-bar-link">Nous appeler</a>
+                <a href="index.html" class="top-bar-link">Retour au site</a>
+            </div>
+        </div>
+    </div>
+
+    <header class="main-header main-header--minimal">
+        <div class="container header-inner">
+            <a href="index.html" class="logo-link" aria-label="Le Club Auto - Accueil">
+                <img src="LCA LOGO 1 NOIR copie.png" alt="Le Club Auto" class="logo-img">
+            </a>
+            <nav class="main-nav">
+                <a href="index.html" class="nav-link">Accueil</a>
+                <a href="index.html#creneaux" class="nav-link">Réserver</a>
+                <a href="index.html#abonnements" class="nav-link">Abonnements</a>
+                <a href="index.html#blog" class="nav-link">Blog</a>
+                <a href="index.html#contact" class="nav-link">Contact</a>
+            </nav>
+            <button class="nav-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main class="login-main">
+        <div class="login-card">
+            <h1 class="login-title">Espace membre</h1>
+            <p class="login-subtitle">Connectez-vous pour réserver vos créneaux et gérer votre abonnement.</p>
+
+            <div class="login-non-member-msg" id="login-non-member-msg" role="alert" hidden>
+                Compte non reconnu. Vous n'êtes pas encore membre ? <a href="index.html#abonnements">Découvrez nos abonnements</a> ou <a href="index.html#contact">contactez-nous</a>.
+            </div>
+
+            <form class="login-form" id="login-form" action="#" method="post">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" name="email" placeholder="votre@email.fr" required autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Mot de passe</label>
+                    <input type="password" id="login-password" name="password" placeholder="••••••••" required autocomplete="current-password">
+                </div>
+                <div class="login-form-options">
+                    <label class="login-remember">
+                        <input type="checkbox" name="remember" value="1">
+                        <span>Se souvenir de moi</span>
+                    </label>
+                    <a href="#" class="login-forgot">Mot de passe oublié ?</a>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Se connecter</button>
+            </form>
+
+            <p class="login-register">
+                Pas encore membre ? <a href="index.html#abonnements">Découvrez nos abonnements</a> ou <a href="index.html#contact">contactez-nous</a>.
+            </p>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <img src="LCA LOGO 1 NOIR copie.png" alt="" class="footer-logo-img" width="80" height="40">
+                <span class="footer-brand-name">Le Club Auto</span>
+            </div>
+            <nav class="footer-nav" aria-label="Pied de page">
+                <a href="index.html">Accueil</a>
+                <a href="index.html#creneaux">Réserver</a>
+                <a href="index.html#abonnements">Abonnements</a>
+                <a href="index.html#blog">Blog</a>
+                <a href="index.html#contact">Contact</a>
+            </nav>
+            <div class="footer-legal">
+                <p>&copy; 2025 Le Club Auto. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        (function() {
+            var form = document.getElementById('login-form');
+            var msgEl = document.getElementById('login-non-member-msg');
+
+            if (msgEl && (new URLSearchParams(window.location.search).get('non_membre') === '1')) {
+                msgEl.hidden = false;
+            }
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                var btn = form.querySelector('button[type="submit"]');
+                var originalText = btn.textContent;
+                btn.textContent = 'Connexion...';
+                btn.disabled = true;
+
+                setTimeout(function() {
+                    btn.disabled = false;
+                    btn.textContent = originalText;
+                    window.location.href = 'login.html?non_membre=1';
+                }, 600);
+            });
+        })();
+    </script>
+</body>
+</html>
